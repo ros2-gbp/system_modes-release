@@ -14,14 +14,14 @@
 // limitations under the License.
 #pragma once
 
-#include <rclcpp/rclcpp.hpp>
-#include <rclcpp/node.hpp>
-
 #include <map>
 #include <string>
 #include <memory>
 #include <vector>
 #include <utility>
+
+#include <rclcpp/rclcpp.hpp>
+#include <rclcpp/node.hpp>
 
 #include "system_modes/mode.hpp"
 #include "system_modes/mode_inference.hpp"
@@ -34,6 +34,11 @@
 namespace system_modes
 {
 
+/**
+ * Based on mode inference and live updates from the system, this class monitors the live
+ * system state and renders a simple command-line view of the known resp. inferred state
+ * of all systems and system parts within the SMH file.
+ */
 class ModeMonitor : public rclcpp::Node
 {
 public:
