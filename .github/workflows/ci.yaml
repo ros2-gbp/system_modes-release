@@ -1,30 +1,56 @@
-name: "CI: foxy, galactic, rolling"
+name: ROS 2 CI
 
 on:
   push:
     branches: [ master ]
   pull_request:
     branches: [ master ]
+  workflow_dispatch:
   schedule:
-    # Run once per day to detect broken dependencies.
+    # Daily: Rolling and latest stable (Lyrical).
     - cron: '17 6 * * *'
+    # Weekly (Mondays): older stable distros (Humble, Jazzy).
+    - cron: '47 6 * * 1'
 
 jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.set.outputs.include }}
+    steps:
+      - id: set
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          latest='{"ros_distribution":"lyrical","ubuntu_version":"26.04"},{"ros_distribution":"rolling","ubuntu_version":"26.04"}'
+          older='{"ros_distribution":"humble","ubuntu_version":"22.04"},{"ros_distribution":"jazzy","ubuntu_version":"24.04"}'
+          if [ "$EVENT" = "schedule" ] && [ "$SCHEDULE" = "17 6 * * *" ]; then
+            echo "include=[$latest]" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = "schedule" ]; then
+            echo "include=[$older]" >> "$GITHUB_OUTPUT"
+          else
+            echo "include=[$older,$latest]" >> "$GITHUB_OUTPUT"
+          fi
   build:
-    runs-on: ${{ matrix.os }}
+    needs: matrix
+    name: build (ubuntu, ${{ matrix.ros_distribution }})
+    runs-on: ubuntu-${{ matrix.ubuntu_version }}
+    container: ubuntu:${{ matrix.ubuntu_version }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-20.04 ]
-        ros_distribution: [ foxy, galactic, rolling ]
+        include: ${{ fromJSON(needs.matrix.outputs.include) }}
     steps:
-    - uses: actions/checkout@v2.3.4
-    - uses: ros-tooling/setup-ros@v0.2
+    - uses: ros-tooling/setup-ros@0.7.22
       with:
         required-ros-distributions: ${{ matrix.ros_distribution }}
-    - uses : ros-tooling/action-ros-ci@v0.2
+        # Rolling debs for Resolute are available from the testing repository.
+        use-ros2-testing: ${{ matrix.ros_distribution == 'rolling' }}
+    - uses: actions/checkout@v7.0.1
+    - uses: ros-tooling/action-ros-ci@0.4.8
       with:
-        package-name: "launch_system_modes system_modes system_modes_examples system_modes_msgs test_launch_system_modes "
+        package-name: "launch_system_modes system_modes system_modes_examples system_modes_msgs test_launch_system_modes"
         target-ros2-distro: ${{ matrix.ros_distribution }}
         colcon-defaults: |
           {
@@ -36,6 +62,8 @@ jobs:
             }
           }
         colcon-mixin-repository: https://raw.githubusercontent.com/colcon/colcon-mixin-repository/master/index.yaml
-    - uses: codecov/codecov-action@v1.5.0
+    - name: Install GPG for Codecov verification
+      run: sudo apt-get install --no-install-recommends --yes gpg
+    - uses: codecov/codecov-action@v7.1.1
       with:
-        file: ros_ws/lcov/total_coverage.info
+        files: ros_ws/lcov/total_coverage.info
