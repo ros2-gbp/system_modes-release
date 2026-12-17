@@ -15,16 +15,17 @@
 #pragma once
 
 #include <stdint.h>
-#include <shared_mutex>
-#include <rclcpp/parameter.hpp>
-#include <rclcpp/parameter_map.hpp>
 
+#include <shared_mutex>
 #include <map>
 #include <mutex>
 #include <string>
 #include <memory>
 #include <vector>
 #include <utility>
+
+#include <rclcpp/parameter.hpp>
+#include <rclcpp/parameter_map.hpp>
 
 #include "system_modes/mode.hpp"
 #include "system_modes/mode_impl.hpp"
@@ -47,6 +48,11 @@ struct ModeRule
 
 using RulesMap = std::map<std::string, ModeRule>;
 
+/**
+ * Reads and parses the error handling rules from the sytem modes and hierarchy file (SMH file).
+ * Provides getters to receive all rules that are applicable for a certain system state, usually
+ * a system deviation.
+ */
 class ModeHandling
 {
 public:
