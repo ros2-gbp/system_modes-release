@@ -1,0 +1,27 @@
+ros-rolling-launch-system-modes (0.10.0-1resolute) resolute; urgency=high
+
+  * Drop unused osrf_pycommon dependency, removed from Rolling; declare launch_ros and lifecycle_msgs; fix setup.py version and install_requires (#106 <https://github.com/micro-ROS/system_modes/issues/106>)
+  * Remove unused importlib-metadata dependency (#102 <https://github.com/micro-ROS/system_modes/issues/102>)
+  * Keep launch event handlers compatible with Humble and current Rolling (#104 <https://github.com/micro-ROS/system_modes/issues/104>, #105 <https://github.com/micro-ROS/system_modes/issues/105>)
+  * Declare pytest via extras_require, so colcon runs the tests (#104 <https://github.com/micro-ROS/system_modes/issues/104>)
+  * Remove unused nonlocal declarations, flake8 F824 (#104 <https://github.com/micro-ROS/system_modes/issues/104>)
+  * Arne Nordmann maintains the packages again, on a best-effort basis (#107 <https://github.com/micro-ROS/system_modes/issues/107>)
+  * Affiliation of Arne Nordmann changed to private (#92 <https://github.com/micro-ROS/system_modes/issues/92>)
+  * Contributors: Arne Nordmann, Michael Carlstrom, Ralph Lange
+
+ -- "Arne Nordmann" <github@norro.de>  Wed, 16 Dec 2026 23:00:00 -0000
+
+ros-rolling-launch-system-modes (0.9.0-1resolute) resolute; urgency=high
+
+  * More flexibility in specifying the default mode, any mode can be now default mode
+    https://github.com/micro-ROS/system_modes/issues/69
+
+ -- "Arne Nordmann" <arne.nordmann@de.bosch.com>  Mon, 20 Jul 2020 22:00:00 -0000
+
+ros-rolling-launch-system-modes (0.8.0-1resolute) resolute; urgency=high
+
+  * Launch integration, i.e. launch actions, events, and event handlers for system modes
+
+ -- "Arne Nordmann" <arne.nordmann@de.bosch.com>  Tue, 21 Apr 2020 22:00:00 -0000
+
+
