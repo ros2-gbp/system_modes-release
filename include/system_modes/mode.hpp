@@ -14,12 +14,6 @@
 // limitations under the License.
 #pragma once
 
-#include "system_modes/mode_impl.hpp"
-
-#include <rclcpp/macros.hpp>
-#include <rclcpp/node_interfaces/node_parameters.hpp>
-#include <rclcpp/parameter_map.hpp>
-
 #include <map>
 #include <mutex>
 #include <string>
@@ -27,6 +21,12 @@
 #include <memory>
 #include <utility>
 #include <iostream>
+
+#include "system_modes/mode_impl.hpp"
+
+#include <rclcpp/macros.hpp>
+#include <rclcpp/node_interfaces/node_parameters.hpp>
+#include <rclcpp/parameter_map.hpp>
 
 namespace system_modes
 {
@@ -71,6 +71,13 @@ protected:
   ModeImpl mode_impl_;
 };
 
+/**
+ * Represents a default system mode.
+ *
+ * For default modes of nodes it holds the according parametrization, for
+ * default modes of systems, it holds the according states and modes of its
+ * system parts.
+ */
 class DefaultMode : public ModeBase
 {
 public:
@@ -87,6 +94,13 @@ public:
     const StateAndMode stateAndMode);
 };
 
+/**
+ * Represents a (non-default) system mode.
+ *
+ * For default modes of nodes it holds the according parametrization, for
+ * default modes of systems, it holds the according states and modes of its
+ * system parts.
+ */
 class Mode : public ModeBase
 {
 public:
