@@ -77,6 +77,10 @@ Both, the [system hierarchy](#hierarchical-system-modeling) as well as the syste
 […]
 ```
 
+Use the same part name in its definition and in every mode that refers to it,
+including any namespace prefix. An active part must refer to a mode defined
+for that part. The mode manager reports unknown references at startup.
+
 The [system_modes_examples](../system_modes_examples/) package shows a simple example consisting of modes for one system and two nodes. The model file of the example can be found [here](../system_modes_examples/example_modes.yaml).
 
 #### Mode Inference
@@ -151,4 +155,4 @@ Also, do not model any "read-only" system modes, e.g., modes that discretize/enc
 
 ## Quality Declaration
 
-This package claims to be in the Quality Level 3 category, see the [Quality Declaration](QUALITY_DECLARATION.md) for more details.
+This package claims to be in the Quality Level 4 category, see the [Quality Declaration](QUALITY_DECLARATION.md) for more details.
