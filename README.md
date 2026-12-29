@@ -1,3 +1,33 @@
+## system_modes (rolling) - 0.11.1-1
+
+The packages in the `system_modes` repository were released into the `rolling` distro by running `/usr/bin/bloom-release --ros-distro rolling --no-pull-request --no-web system_modes` on `Tue, 29 Dec 2026 19:47:25 -0000`
+
+These packages were released:
+- `launch_system_modes`
+- `system_modes`
+- `system_modes_examples`
+- `system_modes_msgs`
+
+These packages were explicitly ignored:
+- `test_launch_system_modes`
+
+Version of package(s) in repository `system_modes`:
+
+- upstream repository: https://github.com/micro-ROS/system_modes.git
+- release repository: https://github.com/ros2-gbp/system_modes-release.git
+- rosdistro version: `0.10.0-1`
+- old version: `0.11.0-1`
+- new version: `0.11.1-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## system_modes (rolling) - 0.11.0-1
 
 The packages in the `system_modes` repository were released into the `rolling` distro by running `/usr/bin/bloom-release system_modes --ros-distro rolling --track rolling --no-pull-request -y` on `Tue, 29 Dec 2026 11:25:31 -0000`
